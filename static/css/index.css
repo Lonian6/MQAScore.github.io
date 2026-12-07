@@ -1619,3 +1619,144 @@ a:focus {
 
 
 
+
+/* ==========================================================================
+   Supplementary results tables
+   ========================================================================== */
+.supp-card {
+  max-width: 900px;
+  margin: 1.75rem auto 0;
+  padding: 1.25rem 1.4rem 1rem;
+  background: var(--background-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+}
+.supp-card:hover { box-shadow: var(--shadow-md); }
+
+.supp-caption {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.9rem;
+}
+.supp-label {
+  display: inline-block;
+  background: var(--primary-color);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  padding: 0.1rem 0.6rem;
+  margin-right: 0.45rem;
+  vertical-align: 1px;
+}
+
+.supp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  min-width: 520px;
+}
+.supp-table th,
+.supp-table td {
+  padding: 0.42rem 0.6rem;
+  border-bottom: 1px solid var(--border-color);
+  text-align: center;
+  white-space: nowrap;
+  vertical-align: middle;
+  font-variant-numeric: tabular-nums;
+}
+.supp-table thead th {
+  color: var(--text-light);
+  font-weight: 700;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  border-bottom: 2px solid var(--border-color);
+}
+.supp-table .sub-head th {
+  font-size: 0.68rem;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--text-secondary);
+}
+.supp-table .left { text-align: left; }
+.supp-table td { color: var(--text-secondary); font-weight: 500; }
+
+/* Table A: grouped rows */
+.supp-table .input-cell {
+  text-align: left;
+  font-weight: 700;
+  color: var(--text-primary);
+  background: var(--background-accent);
+}
+.supp-table .input-cell.is-concept {
+  color: var(--primary-color);
+  background: rgba(37, 99, 235, 0.07);
+}
+.supp-table .method-cell {
+  text-align: left;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+.supp-table .model-cell {
+  text-align: left;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.supp-table tr.grp-start > * { border-top: 2px solid var(--border-color); }
+.supp-table tr.no-tmpl td { color: var(--text-light); }
+.supp-table tr.no-tmpl .model-cell { color: var(--text-secondary); font-weight: 500; }
+
+.no-tmpl-tag {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: var(--background-accent);
+  border: 1px dashed var(--text-light);
+  border-radius: 999px;
+  padding: 0 0.45rem;
+  margin-left: 0.25rem;
+  line-height: 1.5;
+  vertical-align: 1px;
+}
+
+/* Table B: grouped columns */
+.supp-table .grp { border-left: 1px solid var(--border-color); }
+.supp-table td.human {
+  color: var(--text-light);
+  font-style: italic;
+  background: var(--background-secondary);
+}
+
+/* best / second-best highlighting */
+.supp-table td.best {
+  color: var(--primary-color);
+  font-weight: 800;
+  background: rgba(37, 99, 235, 0.08);
+}
+.supp-table td.second {
+  color: var(--text-primary);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.best-swatch { color: var(--primary-color); font-weight: 800; }
+.second-swatch { text-decoration: underline; text-underline-offset: 3px; }
+
+.supp-note {
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  margin-top: 0.85rem;
+  text-align: justify;
+}
+
+@media screen and (max-width: 768px) {
+  .supp-card { padding: 1rem 0.9rem 0.8rem; }
+}
