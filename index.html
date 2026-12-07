@@ -305,7 +305,7 @@
 
   <!-- Supplementary results -->
   <section class="section hero is-light" id="supplementary">
-    <div class="container is-max-desktop">
+    <div class="container">
       <div class="columns is-centered has-text-centered">
         <div class="column is-four-fifths">
           <h2 class="title is-3">Supplementary Results</h2>
@@ -315,174 +315,174 @@
               and <strong>MuQ</strong> to the concept-level setting and examine how much they depend on the
               <strong>text template</strong>. With a template, each atomic concept <em>t</em> is inserted into
               <span class="mono">"This is a music piece about {t}."</span> before being embedded. Without one,
-              the bare concept word (e.g. <span class="mono">"pop"</span>) is embedded directly. Rows marked <span class="no-tmpl-tag">no template</span> use the bare concept word.
+              the bare concept word (e.g. <span class="mono">"pop"</span>) is embedded directly. Rows marked <span class="gt-tag">no template</span> use the bare concept word.
             </p>
           </div>
         </div>
       </div>
 
-      <!-- Table A: MusicEval TA correlation -->
-      <div class="supp-card">
-        <div class="supp-caption">
-          <span class="supp-label">Table A</span>
-          Correlation with human <strong>TA</strong> (text alignment) MOS on MusicEval
-        </div>
-        <div class="table-scroll">
-          <table class="supp-table">
-            <thead>
-              <tr>
-                <th class="left">Input</th>
-                <th class="left">Method</th>
-                <th class="left">Model</th>
-                <th>LCC</th>
-                <th>SRCC</th>
-                <th>KTAU</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr class="grp-start">
-                <th class="input-cell" rowspan="5">Caption</th>
-                <td class="method-cell" rowspan="3">AQAScore</td>
-                <td class="model-cell">Qwen3-Omni</td>
-                <td>0.104</td><td>0.092</td><td>0.066</td>
-              </tr>
-              <tr>
-                <td class="model-cell">AF-Next</td>
-                <td>0.140</td><td>0.168</td><td>0.117</td>
-              </tr>
-              <tr>
-                <td class="model-cell">Music Flamingo</td>
-                <td>0.184</td><td>0.200</td><td>0.142</td>
-              </tr>
-              <tr class="method-start">
-                <td class="method-cell" rowspan="2">Similarity</td>
-                <td class="model-cell">CLAP</td>
-                <td>0.158</td><td>0.150</td><td>0.104</td>
-              </tr>
-              <tr>
-                <td class="model-cell">MuQ</td>
-                <td>0.133</td><td>0.124</td><td>0.087</td>
-              </tr>
-              <tr class="grp-start">
-                <th class="input-cell is-concept" rowspan="7">Concept</th>
-                <td class="method-cell" rowspan="3">MQAScore</td>
-                <td class="model-cell">Qwen3-Omni</td>
-                <td>0.221</td><td>0.187</td><td>0.130</td>
-              </tr>
-              <tr>
-                <td class="model-cell">AF-Next</td>
-                <td class="second">0.291</td><td class="second">0.270</td><td class="second">0.191</td>
-              </tr>
-              <tr>
-                <td class="model-cell">Music Flamingo</td>
-                <td>0.243</td><td>0.230</td><td>0.160</td>
-              </tr>
-              <tr class="method-start">
-                <td class="method-cell" rowspan="4">Similarity</td>
-                <td class="model-cell">CLAP</td>
-                <td class="best">0.416</td><td class="best">0.386</td><td class="best">0.272</td>
-              </tr>
-              <tr class="no-tmpl">
-                <td class="model-cell">CLAP <span class="no-tmpl-tag">no template</span></td>
-                <td>0.187</td><td>0.188</td><td>0.133</td>
-              </tr>
-              <tr>
-                <td class="model-cell">MuQ</td>
-                <td>0.149</td><td>0.131</td><td>0.092</td>
-              </tr>
-              <tr class="no-tmpl">
-                <td class="model-cell">MuQ <span class="no-tmpl-tag">no template</span></td>
-                <td>0.070</td><td>0.054</td><td>0.037</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="supp-note">
-          LCC = linear (Pearson) correlation coefficient, SRCC = Spearman rank correlation, KTAU = Kendall&rsquo;s
-          &tau;. <span class="best-swatch">Bold</span> marks the best result and <span class="second-swatch">underline</span>
-          the second best. All correlations are positive. <strong>Concept-level input improves every evaluator</strong>
-          over whole-caption input. With a text template, concept-level CLAP reaches the highest correlation with
-          human TA (LCC 0.416). Without the template it drops to 0.187, and MuQ drops from 0.149 to 0.070.
-          On this correlation, both similarity models depend heavily on the template when they score an
-          isolated concept.
-        </p>
-      </div>
+      <div class="demo-grid supp-grid">
 
-      <!-- Table B: updated paper Table 2 (transposed) -->
-      <div class="supp-card">
-        <div class="supp-caption">
-          <span class="supp-label">Table B</span>
-          Agreement (%) with expert labels on MusicCaps pairs (updated Table&nbsp;2 of the paper)
-        </div>
-        <div class="table-scroll">
-          <table class="supp-table supp-matrix">
-            <thead>
-              <tr>
-                <th class="left" rowspan="2">Dimension</th>
-                <th class="grp" rowspan="2">H</th>
-                <th class="grp" colspan="3">MQAScore</th>
-                <th class="grp" colspan="2">CLAP</th>
-                <th class="grp" colspan="2">MuQ</th>
-              </tr>
-              <tr class="sub-head">
-                <th class="grp">Qwen3-Omni</th>
-                <th>AF-Next</th>
-                <th>Music Flamingo</th>
-                <th class="grp">template</th>
-                <th>no template</th>
-                <th class="grp">template</th>
-                <th>no template</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th class="left"><span class="concept-chip dim-genre">Genre</span></th>
-                <td class="grp human">92.5</td>
-                <td class="grp">85.0</td><td class="best">86.7</td><td>75.0</td>
-                <td class="grp">71.7</td><td>61.7</td>
-                <td class="grp">71.7</td><td>81.7</td>
-              </tr>
-              <tr>
-                <th class="left"><span class="concept-chip dim-instrument">Instrument</span></th>
-                <td class="grp human">82.3</td>
-                <td class="grp">79.7</td><td>72.9</td><td class="best">89.8</td>
-                <td class="grp">74.6</td><td>71.2</td>
-                <td class="grp">62.7</td><td>62.7</td>
-              </tr>
-              <tr>
-                <th class="left"><span class="concept-chip dim-mood_theme">Mood / Theme</span></th>
-                <td class="grp human">84.6</td>
-                <td class="grp">86.4</td><td class="best">88.6</td><td class="best">88.6</td>
-                <td class="grp">54.5</td><td>47.7</td>
-                <td class="grp">43.2</td><td>56.8</td>
-              </tr>
-              <tr>
-                <th class="left"><span class="concept-chip dim-vocal">Vocal</span></th>
-                <td class="grp human">95.2</td>
-                <td class="grp best">92.5</td><td class="best">92.5</td><td>85.0</td>
-                <td class="grp">80.0</td><td>70.0</td>
-                <td class="grp">60.0</td><td>67.5</td>
-              </tr>
-              <tr>
-                <th class="left"><span class="concept-chip dim-context">Usage</span></th>
-                <td class="grp human">82.5</td>
-                <td class="grp best">85.4</td><td>78.0</td><td>68.3</td>
-                <td class="grp">63.4</td><td>65.9</td>
-                <td class="grp">61.0</td><td>70.7</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="supp-note">
-          Each row is a concept dimension and each column an evaluator. Values are the agreement (%) of each
-          evaluator&rsquo;s judgment with expert labels on MusicCaps pairs. <strong>H</strong> is the agreement
-          between human annotators, shown for reference. <span class="best-swatch">Bold</span>
-          marks the best automatic evaluator in each dimension. <strong>MQAScore leads in every dimension</strong>
-          and is close to or above inter-human agreement. On Mood/Theme, Instrument and Usage, at least one LALM
-          exceeds H. The similarity models fall well behind, most clearly on Mood/Theme (&le;&nbsp;56.8 vs.
-          &ge;&nbsp;86.4). The template helps CLAP in four of five dimensions, but it does not help MuQ: the bare
-          concept word scores higher in four dimensions and ties on Instrument.
-        </p>
+        <!-- Table A: MusicEval TA correlation -->
+        <article class="sota-prompt supp-card">
+          <div class="pair-header">
+            <div class="pair-id">
+              <span class="pair-num">Table A</span>
+              <span class="pair-prompt">MusicEval &middot; human TA</span>
+            </div>
+          </div>
+          <h4 class="panel-title reveal">Correlation with human TA (text alignment) MOS
+            <span class="panel-note">— caption-level vs. concept-level input</span></h4>
+          <div class="table-scroll">
+            <table class="sota-summary supp-table">
+              <thead>
+                <tr>
+                  <th class="sum-model-col">Model</th>
+                  <th class="grp" colspan="3">Caption input</th>
+                  <th class="grp" colspan="3">Concept input</th>
+                </tr>
+                <tr class="sum-subhead">
+                  <th class="sum-model-col"></th>
+                  <th class="grp">LCC</th><th>SRCC</th><th>KTAU</th>
+                  <th class="grp">LCC</th><th>SRCC</th><th>KTAU</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="supp-group">
+                  <th colspan="7">Question answering <span class="panel-note">— AQAScore (caption) &rarr; MQAScore (concept)</span></th>
+                </tr>
+                <tr>
+                  <th class="sum-model-col">Qwen3-Omni</th>
+                  <td class="grp">0.104</td><td>0.092</td><td>0.066</td>
+                  <td class="grp">0.221</td><td>0.187</td><td>0.130</td>
+                </tr>
+                <tr>
+                  <th class="sum-model-col">AF-Next</th>
+                  <td class="grp">0.140</td><td class="second">0.168</td><td class="second">0.117</td>
+                  <td class="grp second">0.291</td><td class="second">0.270</td><td class="second">0.191</td>
+                </tr>
+                <tr>
+                  <th class="sum-model-col">Music Flamingo</th>
+                  <td class="grp best">0.184</td><td class="best">0.200</td><td class="best">0.142</td>
+                  <td class="grp">0.243</td><td>0.230</td><td>0.160</td>
+                </tr>
+                <tr class="supp-group">
+                  <th colspan="7">Similarity <span class="panel-note">— text&ndash;audio embedding cosine</span></th>
+                </tr>
+                <tr>
+                  <th class="sum-model-col">CLAP</th>
+                  <td class="grp second">0.158</td><td>0.150</td><td>0.104</td>
+                  <td class="grp best">0.416</td><td class="best">0.386</td><td class="best">0.272</td>
+                </tr>
+                <tr class="no-tmpl">
+                  <th class="sum-model-col">CLAP <span class="gt-tag">no template</span></th>
+                  <td class="grp na">&ndash;</td><td class="na">&ndash;</td><td class="na">&ndash;</td>
+                  <td class="grp">0.187</td><td>0.188</td><td>0.133</td>
+                </tr>
+                <tr>
+                  <th class="sum-model-col">MuQ</th>
+                  <td class="grp">0.133</td><td>0.124</td><td>0.087</td>
+                  <td class="grp">0.149</td><td>0.131</td><td>0.092</td>
+                </tr>
+                <tr class="no-tmpl">
+                  <th class="sum-model-col">MuQ <span class="gt-tag">no template</span></th>
+                  <td class="grp na">&ndash;</td><td class="na">&ndash;</td><td class="na">&ndash;</td>
+                  <td class="grp">0.070</td><td>0.054</td><td>0.037</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="supp-note">
+            LCC = linear (Pearson) correlation coefficient, SRCC = Spearman rank correlation, KTAU = Kendall&rsquo;s
+            &tau;. In each column, <span class="best-swatch">blue bold</span> marks the best result and
+            <span class="second-swatch">underline</span> the second best. The template applies only to concept
+            input, so the no-template rows have no caption scores. <strong>Concept-level input improves every
+            evaluator</strong> over whole-caption input. With the template, concept-level CLAP reaches the highest
+            correlation with human TA (LCC 0.416). Without it, CLAP drops to 0.187 and MuQ drops from 0.149 to
+            0.070. On this correlation, both similarity models depend heavily on the template when they score an
+            isolated concept.
+          </p>
+        </article>
+
+        <!-- Table B: updated paper Table 2 (transposed) -->
+        <article class="sota-prompt supp-card">
+          <div class="pair-header">
+            <div class="pair-id">
+              <span class="pair-num">Table B</span>
+              <span class="pair-prompt">MusicCaps &middot; updated Table&nbsp;2</span>
+            </div>
+          </div>
+          <h4 class="panel-title reveal">Agreement (%) with expert labels on MusicCaps pairs
+            <span class="panel-note">— per dimension</span></h4>
+          <div class="table-scroll">
+            <table class="sota-summary supp-table">
+              <thead>
+                <tr>
+                  <th class="sum-model-col">Dimension</th>
+                  <th>Human</th>
+                  <th class="grp" colspan="3">MQAScore</th>
+                  <th class="grp" colspan="2">CLAP</th>
+                  <th class="grp" colspan="2">MuQ</th>
+                </tr>
+                <tr class="sum-subhead">
+                  <th class="sum-model-col"></th>
+                  <th><span class="gt-tag">ref</span></th>
+                  <th class="grp">Qwen3-Omni</th><th>AF-Next</th><th>Music Flamingo</th>
+                  <th class="grp">template</th><th>no template</th>
+                  <th class="grp">template</th><th>no template</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th class="sum-model-col"><span class="dim-dot dim-genre"></span>Genre</th>
+                  <td class="human">92.5</td>
+                  <td class="grp">85.0</td><td class="best">86.7</td><td>75.0</td>
+                  <td class="grp">71.7</td><td>61.7</td>
+                  <td class="grp">71.7</td><td>81.7</td>
+                </tr>
+                <tr>
+                  <th class="sum-model-col"><span class="dim-dot dim-instrument"></span>Instrument</th>
+                  <td class="human">82.3</td>
+                  <td class="grp">79.7</td><td>72.9</td><td class="best">89.8</td>
+                  <td class="grp">74.6</td><td>71.2</td>
+                  <td class="grp">62.7</td><td>62.7</td>
+                </tr>
+                <tr>
+                  <th class="sum-model-col"><span class="dim-dot dim-mood_theme"></span>Mood / Theme</th>
+                  <td class="human">84.6</td>
+                  <td class="grp">86.4</td><td class="best">88.6</td><td class="best">88.6</td>
+                  <td class="grp">54.5</td><td>47.7</td>
+                  <td class="grp">43.2</td><td>56.8</td>
+                </tr>
+                <tr>
+                  <th class="sum-model-col"><span class="dim-dot dim-vocal"></span>Vocal</th>
+                  <td class="human">95.2</td>
+                  <td class="grp best">92.5</td><td class="best">92.5</td><td>85.0</td>
+                  <td class="grp">80.0</td><td>70.0</td>
+                  <td class="grp">60.0</td><td>67.5</td>
+                </tr>
+                <tr>
+                  <th class="sum-model-col"><span class="dim-dot dim-context"></span>Usage</th>
+                  <td class="human">82.5</td>
+                  <td class="grp best">85.4</td><td>78.0</td><td>68.3</td>
+                  <td class="grp">63.4</td><td>65.9</td>
+                  <td class="grp">61.0</td><td>70.7</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="supp-note">
+            Each row is a concept dimension and each column an evaluator. Values are the agreement (%) of each
+            evaluator&rsquo;s judgment with expert labels on MusicCaps pairs. <strong>Human</strong> is the agreement
+            between human annotators, shown for reference. <span class="best-swatch">Blue bold</span> marks the best
+            automatic evaluator in each dimension. <strong>MQAScore leads in every dimension</strong> and is close to
+            or above inter-human agreement. On Mood/Theme, Instrument and Usage, at least one LALM exceeds the human
+            reference. The similarity models fall well behind, most clearly on Mood/Theme (&le;&nbsp;56.8 vs.
+            &ge;&nbsp;86.4). The template helps CLAP in four of five dimensions, but it does not help MuQ: the bare
+            concept word scores higher in four dimensions and ties on Instrument.
+          </p>
+        </article>
+
       </div>
     </div>
   </section>
