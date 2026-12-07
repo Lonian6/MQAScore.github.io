@@ -1661,8 +1661,9 @@ a:focus {
   font-size: 0.85rem;
   min-width: 520px;
 }
-.supp-table th,
-.supp-table td {
+/* table.* prefix beats Bulma's `table td:not([align])` (text-align: inherit) */
+table.supp-table th,
+table.supp-table td {
   padding: 0.42rem 0.6rem;
   border-bottom: 1px solid var(--border-color);
   text-align: center;
